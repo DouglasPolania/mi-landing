@@ -7,10 +7,12 @@ Objetivo: conseguir clientes que me contacten por WhatsApp y otros medios que se
 
 ## Tecnología
 
-- HTML5, CSS3 y JavaScript puros, sin frameworks.
-- No usar librerías externas ni CDN.
+- HTML5 y JavaScript puros. Los estilos usan Tailwind CSS v4 con su CLI (requisito del curso).
+- No usar otras librerías ni CDN. npm solo se usa como herramienta de desarrollo (Tailwind).
 - El HTML y el JavaScript (en `<script>`) están en `index.html`.
-- Todo el CSS está en `estilos/style.css`; no usar `<style>` ni atributos `style=""` en el HTML.
+- Los estilos se escriben con clases de Tailwind en el HTML. En `estilos/entrada.css` va el CSS propio y `@apply` solo para elementos repetidos (botones, chips, tarjetas).
+- `estilos/style.css` lo genera Tailwind: no editarlo a mano, pero sí subirlo a GitHub, porque GitHub Pages no ejecuta Tailwind. Antes de cada commit, ejecutar `npm run build`.
+- No usar `<style>` ni atributos `style=""` en el HTML.
 
 ## Estilo
 

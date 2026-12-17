@@ -1,0 +1,26 @@
+{
+  "name": "mi-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page personal donde presento mis servicios como desarrollador Full Stack freelance. Está pensada para que los clientes potenciales conozcan mi trabajo y me contacten directamente por WhatsApp. La web es bilingüe (español e inglés).",
+  "scripts": {
+    "dev": "tailwindcss -i ./estilos/entrada.css -o ./estilos/style.css --watch",
+    "build": "tailwindcss -i ./estilos/entrada.css -o ./estilos/style.css --minify"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DouglasPolania/mi-landing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DouglasPolania/mi-landing/issues"
+  },
+  "homepage": "https://github.com/DouglasPolania/mi-landing#readme",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

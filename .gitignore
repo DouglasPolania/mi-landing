@@ -1,3 +1,5 @@
 # Configuración local de VS Code: depende del editor y las extensiones
 # de cada persona (p. ej. la de Python la crea sola), no del proyecto.
 .vscode/
+# Dependencias de npm: pesan mucho y se regeneran con "npm install".
+node_modules/
