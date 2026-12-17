@@ -17,7 +17,7 @@ Objetivo: conseguir clientes que me contacten por WhatsApp y otros medios que se
 ## Estilo
 
 - Minimalista, paleta azul y blanco.
-- Los colores nuevos van en `:root`.
+- Los colores y medidas del diseño están en `@theme` (en `estilos/entrada.css`); usar siempre esos valores y sus clases (`bg-azul-700`, `rounded-tarjeta`…). Los nuevos se añaden ahí.
 - Comentarios en español, explicando el porqué.
 
 ## Reglas
