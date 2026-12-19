@@ -44,32 +44,69 @@
     >
 
     <!-- ============ CABECERA ============ -->
-    <header>
-      <div class="contenedor nav">
-        <a href="#inicio" class="logo">Douglas Polanía<span>.</span></a>
+    <header
+      class="sticky top-0 z-50 border-b border-gris-200 bg-blanco/95 backdrop-blur-sm"
+    >
+      <div
+        class="contenedor flex min-h-header items-center justify-between gap-4 max-sm:flex-wrap max-sm:py-3 max-sm:js:flex-nowrap max-sm:js:py-0"
+      >
+        <a href="#inicio" class="text-[1.15rem] font-bold"
+          >Douglas Polanía<span class="text-azul-600">.</span></a
+        >
 
         <nav aria-label="Principal" data-i18n-aria="a11y.nav">
-          <ul class="nav-links" id="menu-principal">
-            <li><a href="#sobre-mi" data-i18n="nav.sobre">Sobre mí</a></li>
+          <!-- En móvil, con JavaScript, la lista se convierte en un desplegable:
+               oculta (max-sm:js:hidden) hasta que el script le añade la clase "abierto". -->
+          <ul
+            class="flex gap-7 max-sm:flex-wrap max-sm:gap-4 max-sm:js:absolute max-sm:js:inset-x-0 max-sm:js:top-full max-sm:js:hidden max-sm:js:flex-col max-sm:js:gap-0 max-sm:js:border-b max-sm:js:border-gris-200 max-sm:js:bg-blanco max-sm:js:px-5 max-sm:js:pt-2 max-sm:js:pb-4 max-sm:js:shadow-suave max-sm:js:abierto:flex"
+            id="menu-principal"
+          >
             <li>
-              <a href="#servicios" data-i18n="nav.servicios">Servicios</a>
+              <a
+                href="#sobre-mi"
+                class="text-[0.95rem] font-medium text-gris-600 hover:text-azul-700 max-sm:js:block max-sm:js:py-3 max-sm:js:text-[1.05rem]"
+                data-i18n="nav.sobre"
+                >Sobre mí</a
+              >
             </li>
             <li>
-              <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+              <a
+                href="#servicios"
+                class="text-[0.95rem] font-medium text-gris-600 hover:text-azul-700 max-sm:js:block max-sm:js:py-3 max-sm:js:text-[1.05rem]"
+                data-i18n="nav.servicios"
+                >Servicios</a
+              >
             </li>
-            <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+            <li>
+              <a
+                href="#proyectos"
+                class="text-[0.95rem] font-medium text-gris-600 hover:text-azul-700 max-sm:js:block max-sm:js:py-3 max-sm:js:text-[1.05rem]"
+                data-i18n="nav.proyectos"
+                >Proyectos</a
+              >
+            </li>
+            <li>
+              <a
+                href="#contacto"
+                class="text-[0.95rem] font-medium text-gris-600 hover:text-azul-700 max-sm:js:block max-sm:js:py-3 max-sm:js:text-[1.05rem]"
+                data-i18n="nav.contacto"
+                >Contacto</a
+              >
+            </li>
           </ul>
         </nav>
 
-        <div class="nav-acciones">
+        <div class="flex items-center gap-2.5">
+          <!-- Selector de idioma: oculto sin JavaScript (hidden), porque sin él no funciona -->
           <div
-            class="idiomas"
+            class="hidden gap-1 rounded-lg border border-gris-200 p-0.75 js:flex"
             role="group"
             aria-label="Idioma"
             data-i18n-aria="a11y.idioma"
           >
             <button
               type="button"
+              class="cursor-pointer rounded-[5px] px-2.5 py-1.25 text-[0.85rem] font-semibold text-gris-600 aria-pressed:bg-azul-700 aria-pressed:text-blanco"
               data-lang="es"
               lang="es"
               aria-label="Español"
@@ -79,6 +116,7 @@
             </button>
             <button
               type="button"
+              class="cursor-pointer rounded-[5px] px-2.5 py-1.25 text-[0.85rem] font-semibold text-gris-600 aria-pressed:bg-azul-700 aria-pressed:text-blanco"
               data-lang="en"
               lang="en"
               aria-label="English"
@@ -87,15 +125,17 @@
               EN
             </button>
           </div>
+          <!-- Botón de menú: solo en móvil y con JavaScript -->
           <button
             type="button"
-            class="boton-menu"
+            class="js-boton-menu hidden size-11 cursor-pointer items-center justify-center rounded-lg border border-gris-200 text-azul-900 max-sm:js:inline-flex"
             aria-controls="menu-principal"
             aria-expanded="false"
             aria-label="Abrir menú"
             data-i18n-aria="a11y.menu"
           >
             <svg
+              class="size-5.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -707,7 +747,7 @@
             base + "?text=" + encodeURIComponent(MENSAJE_WHATSAPP[idioma]);
         });
 
-        document.querySelectorAll(".idiomas button").forEach((b) => {
+        document.querySelectorAll("[data-lang]").forEach((b) => {
           b.setAttribute("aria-pressed", b.dataset.lang === idioma);
         });
 
@@ -716,7 +756,7 @@
         } catch (e) {}
       }
 
-      document.querySelectorAll(".idiomas button").forEach((b) => {
+      document.querySelectorAll("[data-lang]").forEach((b) => {
         b.addEventListener("click", () => cambiarIdioma(b.dataset.lang));
       });
 
@@ -735,7 +775,7 @@
       /* ===========================
        MENÚ MÓVIL
        =========================== */
-      const botonMenu = document.querySelector(".boton-menu");
+      const botonMenu = document.querySelector(".js-boton-menu");
       const menu = document.getElementById("menu-principal");
 
       function abrirMenu(abrir) {

@@ -3,6 +3,11 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
 
+/* Variantes propias:
+   js:      solo cuando JavaScript está activo (el script pone la clase .js en <html>)
+   abierto: solo cuando el script añade la clase .abierto (menú móvil desplegado) */
+@custom-variant js (.js &);
+@custom-variant abierto (&.abierto);
 /* ===========================
  1. TEMA (colores y medidas)
  Cambia aquí la paleta y se actualiza toda la página.
@@ -50,12 +55,13 @@
   }
 }
 
-.contenedor {
-  width: 100%;
-  max-width: var(--container-contenido);
-  margin: 0 auto;
-  padding: 0 20px;
+/* Contenedor centrado con márgenes laterales: se repite en todas las secciones */
+@layer components {
+  .contenedor {
+    @apply mx-auto w-full max-w-contenido px-5;
+  }
 }
+
 section {
   padding: 88px 0;
   scroll-margin-top: var(--spacing-header);
@@ -132,95 +138,6 @@ h3 {
 .btn svg {
   width: 20px;
   height: 20px;
-}
-
-/* ===========================
- 3. CABECERA Y NAVEGACIÓN
- =========================== */
-/* Solo la cabecera principal; los <header> de cada sección no deben ser sticky */
-body > header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-gris-200);
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: var(--spacing-header);
-}
-.logo {
-  font-weight: 700;
-  font-size: 1.15rem;
-}
-.logo span {
-  color: var(--color-azul-600);
-}
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
-.nav-links a {
-  color: var(--color-gris-600);
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-.nav-links a:hover {
-  color: var(--color-azul-700);
-}
-.nav-acciones {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* Selector de idioma (solo con JavaScript, porque sin él no funciona) */
-.idiomas {
-  display: none;
-  gap: 4px;
-  border: 1px solid var(--color-gris-200);
-  border-radius: 8px;
-  padding: 3px;
-}
-.js .idiomas {
-  display: flex;
-}
-.idiomas button {
-  background: none;
-  border: none;
-  border-radius: 5px;
-  padding: 5px 10px;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-gris-600);
-  cursor: pointer;
-}
-.idiomas button[aria-pressed="true"] {
-  background: var(--color-azul-700);
-  color: var(--color-blanco);
-}
-
-/* Botón de menú móvil (oculto en escritorio) */
-.boton-menu {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 1px solid var(--color-gris-200);
-  border-radius: 8px;
-  color: var(--color-azul-900);
-  cursor: pointer;
-}
-.boton-menu svg {
-  width: 22px;
-  height: 22px;
 }
 
 /* ===========================
@@ -611,48 +528,6 @@ footer {
   /* Deja hueco para que el botón flotante no tape el pie de página */
   footer {
     padding-bottom: 100px;
-  }
-
-  /* Sin JavaScript: los enlaces se muestran debajo del logo */
-  .nav {
-    flex-wrap: wrap;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-  .nav-links {
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  /* Con JavaScript: menú desplegable con botón */
-  .js .nav {
-    flex-wrap: nowrap;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-  .js .boton-menu {
-    display: inline-flex;
-  }
-  .js .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    background: var(--color-blanco);
-    border-bottom: 1px solid var(--color-gris-200);
-    box-shadow: var(--shadow-suave);
-    padding: 8px 20px 16px;
-  }
-  .js .nav-links.abierto {
-    display: flex;
-  }
-  .js .nav-links a {
-    display: block;
-    padding: 12px 0;
-    font-size: 1.05rem;
   }
 }
 
