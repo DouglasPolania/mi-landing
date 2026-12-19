@@ -25,6 +25,11 @@
   --container-contenido: 1100px; /* clase max-w-contenido */
   --spacing-header: 68px; /* clases min-h-header, scroll-mt-header */
 
+  /* Fuentes del sistema: sin peticiones a terceros (RGPD) y carga instantánea */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+
   /* Puntos de corte iguales a los del diseño original (640 y 900 px).
      Se borran los de Tailwind para no mezclar medidas distintas. */
   --breakpoint-*: initial;
@@ -35,78 +40,14 @@
 /* ===========================
  2. BASE
  =========================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  /* Fuentes del sistema: sin peticiones a terceros (RGPD) y carga instantánea */
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  color: var(--color-azul-900);
-  background: var(--color-blanco);
-  line-height: 1.6;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-img {
-  max-width: 100%;
-  display: block;
-}
-ul,
-ol {
-  list-style: none;
-}
-
-/* Foco visible al navegar con teclado */
-:focus-visible {
-  outline: 3px solid var(--color-azul-600);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-main:focus {
-  outline: none;
-}
-
-/* Texto solo para lectores de pantalla */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Enlace "Saltar al contenido": invisible hasta que recibe el foco */
-.saltar {
-  position: absolute;
-  left: 16px;
-  top: -100px;
-  z-index: 100;
-  background: var(--color-azul-900);
-  color: var(--color-blanco);
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-}
-.saltar:focus {
-  top: 12px;
+/* Foco visible al navegar con teclado. Va en la capa "base" para que
+   las clases de Tailwind (p. ej. focus:outline-none en <main>) puedan anularlo. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-azul-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }
 
 .contenedor {
@@ -717,9 +658,6 @@ footer {
 
 /* Respeta a quien ha pedido menos movimiento en su sistema */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -731,10 +669,4 @@ footer {
   .whatsapp-flotante:hover {
     transform: none;
   }
-}
-
-/* Contenedor de iconos SVG reutilizables: se saca del flujo para que
-   no ocupe espacio en la página, solo sirve de "almacén" de <symbol>. */
-.sprite-iconos {
-  position: absolute;
 }

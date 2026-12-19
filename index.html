@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,9 +25,9 @@
          por su cuenta y, al no encontrarlo, muestra un error 404 en la consola. -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
+  <body class="bg-blanco leading-[1.6] text-azul-900">
     <!-- Icono de WhatsApp definido una sola vez; se reutiliza con <use href="#icono-whatsapp"> -->
-    <svg class="sprite-iconos" width="0" height="0" aria-hidden="true">
+    <svg class="absolute" width="0" height="0" aria-hidden="true">
       <symbol id="icono-whatsapp" viewBox="0 0 24 24">
         <path
           fill="currentColor"
@@ -36,7 +36,10 @@
       </symbol>
     </svg>
 
-    <a class="saltar" href="#contenido" data-i18n="a11y.saltar"
+    <a
+      class="absolute -top-25 left-4 z-100 rounded-lg bg-azul-900 px-4 py-2.5 font-semibold text-blanco focus:top-3"
+      href="#contenido"
+      data-i18n="a11y.saltar"
       >Saltar al contenido</a
     >
 
@@ -106,7 +109,7 @@
       </div>
     </header>
 
-    <main id="contenido" tabindex="-1">
+    <main id="contenido" tabindex="-1" class="focus:outline-none">
       <!-- ============ HERO ============ -->
       <section class="hero" id="inicio">
         <div class="contenedor hero-grid">
